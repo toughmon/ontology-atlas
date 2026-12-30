@@ -1,0 +1,16 @@
+name: Trial of macOS runner waits
+on:
+  push:
+    branches: [chore/trial-mac-runner-waits]
+permissions: {}
+jobs:
+  wait:
+    name: Wait for ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-26, macos-15-intel, macos-26-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 2
+    steps:
+      - run: sw_vers -productVersion; uname -m
